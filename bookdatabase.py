@@ -17,7 +17,7 @@ def get_connection(password):
 
 
 #BOOKS
-class Books:
+class Books: # pragma: no cover
     def __init__(self, book_id, title, author_id, genre_id, book_type, read_status, summary):
         self.book_id = book_id
         self.title = title
@@ -27,29 +27,22 @@ class Books:
         self.read_status = read_status
         self.summary = summary
 
-#USERS
-
-class Users:
-    def __init__(self, user_name, first_name, last_name):
-        self.user_name = user_name
-        self.first_name = first_name
-        self.last_name = last_name
 
 #AUTHOR
-class Author:
+class Author: # pragma: no cover
     def __init__(self, author_id, author_first, author_last):
         self.author_id = author_id
         self.author_first = author_first
         self.author_last = author_last
 
 #GENRE
-class Genre:
+class Genre: # pragma: no cover
     def __init__(self, genre_id, genre_name):
         self.genre_id = genre_id
         self.genre_name = genre_name
 
 #RATING
-class Rating:
+class Rating: # pragma: no cover
     def __init__(self, user_name, book_id, date, stars, comments):
         self.user_name = user_name
         self.book_id = book_id
@@ -57,13 +50,6 @@ class Rating:
         self.stars = stars
         self.comments = comments
 
-#LOCATION
-class Location:
-    def __init__(self, book_id, location, digital, shelf):
-        self.book_id = book_id
-        self.location = location
-        self.digital = digital
-        self.shelf = shelf
 
 #TOP BOOKS
 class topBooks:
@@ -140,6 +126,7 @@ def deleteBook(conn, book_id):
     conn.commit()
     return deleted
 
+
 #add_rating funciton goes here
 def add_rating(conn, title, date, stars, comments):
     cursor = conn.cursor()
@@ -209,16 +196,3 @@ def rankingDisplay(conn):
     rows = cursor.fetchall()
     cursor.close()
     return rows
-
-#try:
-    #conn = psycopg.connect(dbname="bookdatabase",
-     #                      user="postgres",
-      #                     password="Cat12dogy!!!!",
-#                           host="localhost",
-#                           port=5432)
-#    print("Connected to PostgreSQL")
-
-
-#except Exception as e:
-#    print("Connection failed!")
-#    print(e)

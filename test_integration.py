@@ -18,6 +18,11 @@ class TestIntegration(unittest.TestCase):
         id2 = db.addGenre(self.conn, "Fantasy")
         self.assertEqual(id1, id2)
 
+    def test_same_author_same_id(self):
+        id1 = db.addAuthor(self.conn, "AuthorFirst", "AuthorLast")
+        id2 = db.addAuthor(self.conn, "AuthorFirst", "AuthorLast")
+        self.assertEqual(id1, id2)
+
     #First integration test adds a new book to the book database and then looks up the book
     #This ensures that the database is adding in a new book and can retrieve it.
     def test_addbook_lookup(self):
@@ -53,4 +58,21 @@ class TestIntegration(unittest.TestCase):
 
         self.assertEqual(result, [(Title,)])
         db.deleteBook(self.conn, bookID)
+
+    def test_add_display_book(self):
+        Title = "Temp"
+        Author_First = "First"
+        Author_last = "Last"
+        Genre = "Genre"
+        book_type = "Hardcover"
+        read_status = "1"
+        summary = "Random summary"
+
+        bookID = db.addBook(self.conn, Title, Author_First, Author_last, Genre, book_type, read_status, summary)
+
+        row = db.bookdisplay(self.conn)
+
+        self.assertIn(('Temp', 'First', 'Last', 'Genre', 'Random summary'), row)
+        db.deleteBook(self.conn, bookID)
+
 
