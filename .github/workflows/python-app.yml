@@ -46,4 +46,3 @@ jobs:
       run: |
         xvfb-run coverage run -m unittest test_book_helpers test_gui
           coverage report -m
-        pytest
