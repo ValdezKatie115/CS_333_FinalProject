@@ -32,6 +32,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y python3-tk xvfb
           pip install coverage pytest
+    - run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+          pip install "psycopg[binary]" coverage
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
