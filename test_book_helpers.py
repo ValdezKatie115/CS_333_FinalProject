@@ -4,8 +4,6 @@ import book_helpers
 
 
 class TestBookHelpers(unittest.TestCase):
-
-
     #test star inputs
     def test_correct_rating(self):
         input = 1
@@ -24,6 +22,11 @@ class TestBookHelpers(unittest.TestCase):
 
     def test_large_rating(self):
         input = 10
+        validation = book_helpers.validate_rating(input)
+        self.assertFalse(validation)
+
+    def test_letter_rating(self):
+        input = "A"
         validation = book_helpers.validate_rating(input)
         self.assertFalse(validation)
 
@@ -82,7 +85,7 @@ class TestBookHelpers(unittest.TestCase):
         input = "Hunger Games"
         author_first = "Suzanne"
         author_last = "Collins"
-        genre = "Distopian"
+        genre = "Dystopian"
         validation = book_helpers.validate_book(input, author_first, author_last, genre)
         self.assertTrue(validation)
 

@@ -2,8 +2,8 @@ import psycopg
 import csv
 
 #Kaitlyn Valdez's final project
-#Cs 457
-#Personal Online library
+#Cs333
+#Personal Online library Tests
 
 #build classes
 
@@ -132,6 +132,13 @@ def addBook(conn, title, author_first, author_last, genre_name, book_type, read_
         conn.commit()
         cursor.close()
         return new_book_id
+
+def deleteBook(conn, book_id):
+    with conn.cursor() as cursor:
+        cursor.execute("""DELETE FROM books WHERE book_id = %s;""",(book_id,))
+        deleted = cursor.rowcount > 0
+    conn.commit()
+    return deleted
 
 #add_rating funciton goes here
 def add_rating(conn, title, date, stars, comments):

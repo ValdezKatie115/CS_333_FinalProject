@@ -252,6 +252,8 @@ class LibraryApp(tk.Tk):
                 f"Summary: {summary}\n"
             )
 
+
+
     def add_topbooks_text(self):
         # db.topbooks(conn)
         rows = db.rankingDisplay(self.conn)
