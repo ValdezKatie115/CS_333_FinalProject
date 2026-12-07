@@ -31,8 +31,7 @@ class LibraryApp(tk.Tk):
 
         self.raise_frame(self.mainFrame)
 
-        self.clear_label()
-        self.bad_input()
+
 
     def create_frames(self):
         for frame in (

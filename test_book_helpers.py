@@ -1,7 +1,5 @@
 import unittest
 
-from coverage.templite import Templite
-
 import book_helpers
 
 
