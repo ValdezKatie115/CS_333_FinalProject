@@ -11,18 +11,20 @@ def validate_rating(stars):
 def validate_date(date):
     try:
         datetime.strptime(date, "%Y-%m-%d")
+        return True
     except (ValueError, TypeError):
         return False
 
 def validate_book(title, author_first, author_last, genre):
-    return all(
-        value.strip()
-        for value in (title, author_first, author_last, genre)
-        if isinstance(value, str)
-        ) and all (
-        isinstance(value, str)
-        for value in (title, author_first, author_last, genre)
-    )
+    if not title.strip():
+        return False
+    if not author_first.strip():
+        return False
+    if not author_last.strip():
+        return False
+    if not genre.strip():
+        return False
+    return True
 
 def format_author(first, last):
     return f"{first.strip()} {last.strip()}"
