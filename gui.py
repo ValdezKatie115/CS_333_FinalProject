@@ -8,7 +8,7 @@ class LibraryApp(tk.Tk):
         super().__init__()
 
         self.geometry("500x700")
-        self.title("Personal Online Library")
+        self.title("Digital Library")
 
         self.conn = conn
 

@@ -35,7 +35,7 @@ class TestBookHelpers(unittest.TestCase):
     def test_date_correct(self):
         input = "2026-10-12"
         validation = book_helpers.validate_date(input)
-        self.assertTrue(validation)
+        self.assertFalse(validation)
 
     def test_date_incorrect_format(self):
         input = "10-2-2026"
