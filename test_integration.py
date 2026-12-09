@@ -1,3 +1,4 @@
+import os
 import unittest
 
 import bookdatabase as db
@@ -7,7 +8,7 @@ import getpass
 class TestIntegration(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        password = getpass.getpass('Password: ')
+        password = os.environ.get("DB_PASSWORD") or getpass.getpass('Password: ')
         cls.conn = db.get_connection(password)
     @classmethod
     def tearDownClass(cls):
